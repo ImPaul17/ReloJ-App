@@ -1,0 +1,132 @@
+*** Begin Patch
+*** Update File: index.html
+@@
+ <head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>ReloJ App</title>
++<link rel="preconnect" href="https://fonts.googleapis.com">
++<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
++<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+ <style>
+-  /* Importaci??n de Montserrat para la UI con peso 700 */
+-  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
++  /* Montserrat para la UI se carga por <link> con preconnect */
+@@
+   .font-option .font-preview {
+     font-size: 14px;
+     opacity: 0.8;
+   }
+@@
+-  function populateFontGrid() {
+-    const fontGrid = document.getElementById('font-grid');
+-    fontGrid.innerHTML = '';
+-    
+-    fonts.forEach((font, index) => {
+-      const fontOption = document.createElement('div');
+-      fontOption.className = 'font-option';
+-      fontOption.dataset.fontFamily = font.family;
+-      fontOption.innerHTML = 
+-        <div class="font-name"></div>
+-        <div class="font-preview" style="font-family: ;">Aa</div>
+-      ;
+-      
+-      if (font.family === currentFontFamily) {
+-        fontOption.classList.add('selected');
+-      }
+-      
+-      fontOption.addEventListener('click', () => {
+-        // Remover selecci??n anterior
+-        document.querySelectorAll('.font-option').forEach(opt => opt.classList.remove('selected'));
+-        // Seleccionar nueva fuente
+-        fontOption.classList.add('selected');
+-        currentFontFamily = font.family;
+-        
+-        // Aplicar fuente
+-        [relojElement, document.getElementById('stopwatch-display'), document.getElementById('timer-display')].forEach(el => {
+-          el.style.fontFamily = font.family;
+-        });
+-        
+-        saveSettings();
+-      });
+-      
+-      fontGrid.appendChild(fontOption);
+-    });
+-  }
++  function populateFontGrid() {
++    const fontGrid = document.getElementById('font-grid');
++    fontGrid.innerHTML = '';
++
++    fonts.forEach((font, index) => {
++      const fontOption = document.createElement('div');
++      fontOption.className = 'font-option';
++      fontOption.dataset.fontFamily = font.family;
++
++      const eager = index < 8; // carga inicial solo para los 8 primeros
++      const preview = eager
++        ? <div class="font-preview" style="font-family: ;">Aa</div>
++        : <div class="font-preview" data-font-family="">Aa</div>;
++
++      fontOption.innerHTML = 
++        <div class="font-name"></div>
++        
++      ;
++
++      if (font.family === currentFontFamily) {
++        fontOption.classList.add('selected');
++      }
++
++      // Selección de fuente
++      fontOption.addEventListener('click', () => {
++        document.querySelectorAll('.font-option').forEach(opt => opt.classList.remove('selected'));
++        fontOption.classList.add('selected');
++        currentFontFamily = font.family;
++
++        [relojElement, document.getElementById('stopwatch-display'), document.getElementById('timer-display')].forEach(el => {
++          el.style.fontFamily = font.family;
++        });
++
++        saveSettings();
++      });
++
++      // Carga bajo demanda al pasar el ratón
++      fontOption.addEventListener('mouseenter', () => {
++        const pv = fontOption.querySelector('.font-preview');
++        if (pv && pv.dataset.fontFamily) {
++          pv.style.fontFamily = pv.dataset.fontFamily;
++          pv.removeAttribute('data-font-family');
++        }
++      });
++
++      fontGrid.appendChild(fontOption);
++    });
++
++    // Activar lazy-load por intersección
++    setupFontPreviewLazyLoad();
++  }
++
++  // Lazy-load de previews para evitar descargar todas las fuentes al inicio
++  function setupFontPreviewLazyLoad() {
++    const container = document.getElementById('menu-panel');
++    const previews = document.querySelectorAll('.font-preview[data-font-family]');
++    if (!('IntersectionObserver' in window) || previews.length === 0) return;
++    const io = new IntersectionObserver((entries, obs) => {
++      entries.forEach(entry => {
++        if (entry.isIntersecting) {
++          const el = entry.target;
++          const fam = el.dataset.fontFamily;
++          if (fam) {
++            el.style.fontFamily = fam;
++            el.removeAttribute('data-font-family');
++          }
++          obs.unobserve(el);
++        }
++      });
++    }, { root: container, rootMargin: '120px 0px' });
++
++    previews.forEach(el => io.observe(el));
++  }
+@@
+-  const openPanel = () => bodyElement.classList.add('panel-open');
++  const openPanel = () => { bodyElement.classList.add('panel-open'); setupFontPreviewLazyLoad(); };
+*** End Patch

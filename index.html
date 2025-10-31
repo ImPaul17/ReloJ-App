@@ -1,0 +1,2237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ReloJ App</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  /* Importación de Montserrat para la UI con peso 700 */
+
+  /* Fuentes locales */
+  @font-face {
+    font-family: 'A Letter From a Friend';
+    src: url('./fonts/ALetterFromAFriend.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'DS-Digital';
+    src: url('./fonts/ds-digit.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'LVDC Game Over';
+    src: url('./fonts/LVDCGO__.TTF') format('truetype');
+  }
+  @font-face {
+    font-family: 'Rush Flow';
+    src: url('./fonts/RUSH FLOW (Demo_Font).otf') format('opentype');
+  }
+  @font-face {
+    font-family: 'Graffiti Youth';
+    src: url('./fonts/GraffitiYouth-Regular.otf') format('opentype');
+  }
+  @font-face {
+    font-family: 'Audiowide';
+    src: url('./fonts/Audiowide-Regular.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'Bruno Ace SC';
+    src: url('./fonts/BrunoAceSC-Regular.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'Chokokutai';
+    src: url('./fonts/Chokokutai-Regular.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'Doto';
+    src: url('./fonts/Doto-VariableFont_ROND,wght.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'Fugaz One';
+    src: url('./fonts/FugazOne-Regular.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'Geo';
+    src: url('./fonts/Geo-Regular.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'Hubot Sans';
+    src: url('./fonts/HubotSans-VariableFont_wdth,wght.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'Michroma';
+    src: url('./fonts/Michroma-Regular.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'Orbitron';
+    src: url('./fonts/Orbitron-VariableFont_wght.ttf') format('truetype');
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Quantico';
+    src: url('./fonts/Quantico-Regular.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'Saira Stencil One';
+    src: url('./fonts/SairaStencilOne-Regular.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'Silkscreen';
+    src: url('./fonts/Silkscreen-Regular.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'Unbounded';
+    src: url('./fonts/Unbounded-VariableFont_wght.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'Vibur';
+    src: url('./fonts/Vibur-Regular.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'Zen Dots';
+    src: url('./fonts/ZenDots-Regular.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'Da Sei Nei';
+    src: url('./fonts/Da Sei Nei.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'Super Mario 256';
+    src: url('./fonts/SuperMario256.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'Distortion Dos Analogue';
+    src: url('./fonts/Distortion Dos Analogue.otf') format('opentype');
+  }
+  @font-face {
+    font-family: 'Metal Lord';
+    src: url('./fonts/Metal Lord.otf') format('opentype');
+  }
+  @font-face {
+    font-family: 'Le Jour Serif';
+    src: url('./fonts/Le Jour Serif.otf') format('opentype');
+  }
+  @font-face {
+    font-family: 'Magazine Letter';
+    src: url('./fonts/MagazineLetterByBrntlbrnl-Regular.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'Zondrone';
+    src: url('./fonts/Zondrone.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'Danfo';
+    src: url('./fonts/Danfo-Regular-VariableFont_ELSH.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'Geostar';
+    src: url('./fonts/Geostar-Regular.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'Gloria Hallelujah';
+    src: url('./fonts/GloriaHallelujah-Regular.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'Just Another Hand';
+    src: url('./fonts/JustAnotherHand-Regular.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'Kablammo';
+    src: url('./fonts/Kablammo-Regular-VariableFont_MORF.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'Londrina Sketch';
+    src: url('./fonts/LondrinaSketch-Regular.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'Pirata One';
+    src: url('./fonts/PirataOne-Regular.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'Pricedown Bl';
+    src: url('./fonts/Pricedown Bl.otf') format('opentype');
+  }
+  @font-face {
+    font-family: 'Comic Sans';
+    src: url('./fonts/Ldfcomicsans-jj7l.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'Florisa';
+    src: url('./fonts/FlorisaFont.otf') format('opentype');
+  }
+  @font-face {
+    font-family: 'Heathergreen';
+    src: url('./fonts/Heathergreen.otf') format('opentype');
+  }
+  @font-face {
+    font-family: 'RD Coarse';
+    src: url('./fonts/RD-Coarse.otf') format('opentype');
+  }
+  @font-face {
+    font-family: 'Galaxia';
+    src: url('./fonts/Galaxia.otf') format('opentype');
+  }
+  @font-face {
+    font-family: 'Ayana';
+    src: url('./fonts/Ayana-Regular.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'Stockport SS2';
+    src: url('./fonts/Stockport - SS 2.otf') format('opentype');
+  }
+  @font-face {
+    font-family: 'Iconoplastic';
+    src: url('./fonts/iconoplastic.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'Coyote Serif';
+    src: url('./fonts/CoyoteSerif-Regular.otf') format('opentype');
+  }
+  @font-face {
+    font-family: 'Redrum';
+    src: url('./fonts/Redrum.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'MUNO';
+    src: url('./fonts/MUNO.otf') format('opentype');
+  }
+  @font-face {
+    font-family: 'Urban Love Solid';
+    src: url('./fonts/Urban Love Solid.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'Rockfull';
+    src: url('./fonts/Rockfull.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'Infinegarian Handwritten';
+    src: url('./fonts/InfinegarianHandwritten-Regular.otf') format('opentype');
+  }
+  @font-face {
+    font-family: 'Deadly Ground';
+    src: url('./fonts/DEADLY GROUND.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'Segment 7';
+    src: url('./fonts/G7_Segment_7a.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'War Ear';
+    src: url('./fonts/WAR EAR.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'Benori';
+    src: url('./fonts/Benori.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'Steam Base';
+    src: url('./fonts/Steam-Base.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'Glitch Gremlin';
+    src: url('./fonts/GlitchGremlin-Regular.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'Domino';
+    src: url('./fonts/Domino.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'Classic Crazy Cartoons';
+    src: url('./fonts/Classic Crazy Cartoons.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'Stone Echos';
+    src: url('./fonts/Stone Echos.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'Meltburn';
+    src: url('./fonts/Meltburn.otf') format('opentype');
+  }
+  @font-face {
+    font-family: 'Riesling';
+    src: url('./fonts/riesling.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'Cabbagetown';
+    src: url('./fonts/Cabbagetown.ttf') format('truetype');
+  }
+  /* Variables de color para una UI dinámica */
+  :root {
+    --bg-color: #1a1a1a;
+    --text-color: #7feb9b;
+    --panel-bg-color: rgba(30, 30, 30, 0.7);
+    --panel-border-color: rgba(255, 255, 255, 0.15);
+    --control-bg-color: rgba(0, 0, 0, 0.35);
+    --control-border-color: rgba(255, 255, 255, 0.1);
+    --label-color: #e0e0e0;
+    --accent-color: #7feb9b;
+    --button-bg-color: #3a3a3a;
+  }
+
+  /* Estilos generales y de centrado */
+  html {
+    background-color: var(--bg-color);
+    transition: background-color 0.4s ease;
+  }
+
+  html, body {
+    height: 100%;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    overflow: hidden;
+  }
+
+  body {
+    background-color: transparent;
+  }
+
+  /* Contenedor principal de los modos */
+  #main-display {
+    text-align: center;
+  }
+
+  /* Estilo del reloj responsivo */
+  .display-mode {
+    display: none; /* Ocultos por defecto */
+  }
+  .display-mode.active {
+    display: block; /* Muestra el modo activo */
+  }
+
+  #reloj, #stopwatch-display, #timer-display {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(3rem, 12vw, 8rem);
+    font-weight: 500;
+    color: var(--text-color);
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+    transition: color 0.4s ease, font-family 0.4s ease;
+  }
+
+  /* Contenedor principal para el botón de la UI */
+  #ui-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1001;
+  }
+
+  /* Botón de ajustes circular */
+  .ui-button {
+    width: 50px;
+    height: 50px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--button-bg-color);
+    transition: background-color 0.4s ease, transform 0.2s ease;
+    position: relative;
+    z-index: 1002;
+  }
+  .ui-button:hover {
+      transform: scale(1.1);
+  }
+  .ui-button svg {
+    width: 24px;
+    height: 24px;
+    fill: var(--text-color);
+    transition: fill 0.4s ease;
+  }
+
+  /* Panel modal y overlay */
+  #settings-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.2);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    z-index: 1005;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0s 0.3s;
+  }
+  
+  #menu-panel {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 380px;
+    max-height: 85vh;
+    background: var(--panel-bg-color);
+    border: 1px solid var(--panel-border-color);
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px;
+    z-index: 1006;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, -45%) scale(0.95);
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s 0.3s, background-color 0.4s ease, border-color 0.4s ease;
+    overflow-y: auto;
+  }
+
+  body.panel-open #settings-overlay,
+  body.panel-open #menu-panel {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+  body.panel-open #menu-panel {
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  #close-panel-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    background: rgba(255,255,255,0.1);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease;
+  }
+  #close-panel-btn:hover {
+    background: rgba(255,255,255,0.2);
+  }
+  #close-panel-btn svg {
+    width: 16px;
+    height: 16px;
+    color: var(--label-color);
+    transition: color 0.4s ease;
+  }
+  
+  .control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .control-group label {
+    color: var(--label-color);
+    font-size: 14px;
+    font-weight: 700;
+    padding-left: 4px;
+    transition: color 0.4s ease;
+  }
+  
+  .picker-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--control-bg-color);
+    border: 1px solid var(--control-border-color);
+    border-radius: 12px;
+    padding: 6px;
+    transition: border-color 0.4s ease, background-color 0.4s ease;
+  }
+  .picker-wrapper:focus-within {
+    border-color: var(--accent-color);
+  }
+
+  .hex-input {
+    background: transparent;
+    border: none;
+    color: var(--label-color);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: right;
+    outline: none;
+    padding-right: 10px;
+    width: 100%;
+    transition: color 0.4s ease;
+  }
+
+  input[type="color"] {
+    -webkit-appearance: none; -moz-appearance: none; appearance: none;
+    width: 36px; height: 36px;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+  }
+  input[type="color"]::-webkit-color-swatch {
+    border-radius: 10px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  /* (MODIFICADO) Contenedor para la flecha del selector */
+  .select-wrapper {
+    position: relative;
+  }
+  .select-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 15px;
+    width: 10px;
+    height: 10px;
+    margin-top: -7px;
+    border-right: 2px solid var(--label-color);
+    border-bottom: 2px solid var(--label-color);
+    transform: rotate(45deg);
+    pointer-events: none;
+    transition: border-color 0.4s ease;
+  }
+  
+  .font-select {
+    -webkit-appearance: none; -moz-appearance: none; appearance: none;
+    background: var(--control-bg-color);
+    color: var(--label-color);
+    border: 1px solid var(--control-border-color);
+    border-radius: 12px;
+    padding: 12px 35px 12px 15px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    outline: none;
+    width: 100%;
+    transition: border-color 0.4s ease, background-color 0.4s ease, color 0.4s ease;
+  }
+  .font-select:focus {
+    border-color: var(--accent-color);
+  }
+  .font-select option {
+    background: var(--bg-color);
+    color: var(--text-color);
+    border: none;
+    font-weight: 400; /* Peso normal para las opciones */
+    padding: 10px;
+  }
+
+  #reset-btn {
+    background-color: rgba(255, 82, 82, 0.2);
+    border: 1px solid rgba(255, 82, 82, 0.4);
+    color: #ff8a8a;
+    border-radius: 12px;
+    padding: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  #reset-btn:hover {
+    background-color: rgba(255, 82, 82, 0.8);
+    color: #fff;
+  }
+
+  /* Estilos para el sistema de temas */
+  .divider {
+    border: none;
+    height: 1px;
+    background-color: var(--control-border-color);
+    margin: 10px 0;
+    transition: background-color 0.4s ease;
+  }
+  .theme-manager h3 {
+    color: var(--label-color);
+    margin: 0 0 10px 0;
+    font-size: 16px;
+    font-weight: 700;
+    transition: color 0.4s ease;
+  }
+  #theme-list {
+    max-height: 150px;
+    overflow-y: auto;
+    padding-right: 10px;
+    margin: 0 -10px;
+  }
+  .theme-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px;
+    border-radius: 8px;
+    margin-bottom: 5px;
+    cursor: pointer;
+    background-color: var(--control-bg-color);
+    transition: background-color 0.3s ease;
+  }
+  .theme-item:hover {
+    background-color: rgba(255,255,255,0.1);
+  }
+  .theme-name {
+    color: var(--label-color);
+    font-weight: 700;
+    transition: color 0.4s ease;
+  }
+  .theme-actions button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    color: var(--label-color);
+    opacity: 0.7;
+    transition: opacity 0.2s ease;
+  }
+  .theme-actions button:hover {
+    opacity: 1;
+  }
+  .theme-actions button svg {
+    width: 16px;
+    height: 16px;
+    vertical-align: middle;
+  }
+  .save-theme-controls {
+    display: flex;
+    gap: 10px;
+  }
+  #theme-name-input {
+    flex-grow: 1;
+    background: var(--control-bg-color);
+    border: 1px solid var(--control-border-color);
+    border-radius: 12px;
+    padding: 10px 15px;
+    color: var(--label-color);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    transition: all 0.4s ease;
+  }
+  #save-theme-btn {
+    background-color: var(--accent-color);
+    color: var(--bg-color);
+    border: none;
+    border-radius: 12px;
+    padding: 0 20px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.4s ease;
+  }
+
+  /* Estilos para el selector de modo y controles */
+  #mode-switcher {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1001;
+    display: flex;
+    gap: 10px;
+    background-color: var(--button-bg-color);
+    padding: 8px;
+    border-radius: 99px;
+    transition: background-color 0.4s ease;
+  }
+  .mode-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-color);
+    opacity: 0.6;
+    padding: 8px 16px;
+    border-radius: 99px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: all 0.3s ease;
+  }
+  .mode-btn.active {
+    background-color: var(--accent-color);
+    color: var(--bg-color);
+    opacity: 1;
+  }
+  .controls {
+    margin-top: 20px;
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .control-btn {
+    background-color: var(--button-bg-color);
+    color: var(--text-color);
+    border: none;
+    border-radius: 12px;
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.4s ease;
+  }
+  .control-btn:hover {
+    transform: translateY(-2px);
+  }
+
+  /* Fullscreen mode styles */
+  body.fullscreen {
+    background: var(--bg-color);
+  }
+  body.fullscreen #ui-container,
+  body.fullscreen #mode-switcher {
+    display: none;
+  }
+  body.fullscreen #main-display {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+  }
+
+  /* Fullscreen toggle button */
+  #fullscreen-toggle {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1001;
+    width: 50px;
+    height: 50px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--button-bg-color);
+    transition: background-color 0.4s ease, transform 0.2s ease;
+  }
+  #fullscreen-toggle:hover {
+    transform: scale(1.1);
+  }
+  #fullscreen-toggle svg {
+    width: 24px;
+    height: 24px;
+    fill: var(--text-color);
+    transition: fill 0.4s ease;
+  }
+
+  /* Date display styles */
+  .date-display {
+    font-size: clamp(1rem, 4vw, 2rem);
+    color: var(--text-color);
+    opacity: 0.8;
+    margin-bottom: 10px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 400;
+    transition: opacity 0.4s ease;
+  }
+
+  /* Animation effects */
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.05); opacity: 0.8; }
+  }
+  .pulse-animation {
+    animation: pulse 1s ease-in-out infinite;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-in {
+    animation: fadeIn 0.5s ease-out;
+  }
+
+  /* Progress bar styles */
+  .progress-container {
+    width: 100%;
+    max-width: 400px;
+    height: 8px;
+    background-color: var(--control-bg-color);
+    border-radius: 4px;
+    margin: 20px auto;
+    overflow: hidden;
+    position: relative;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-color), var(--text-color));
+    border-radius: 4px;
+    transition: width 1s linear;
+    width: 0%;
+  }
+
+  /* Preset timer buttons */
+  .preset-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .preset-btn {
+    background-color: var(--control-bg-color);
+    color: var(--text-color);
+    border: 1px solid var(--control-border-color);
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .preset-btn:hover {
+    background-color: var(--accent-color);
+    color: var(--bg-color);
+    transform: translateY(-1px);
+  }
+
+  /* Keyboard shortcuts indicator */
+  .shortcuts-hint {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background-color: var(--panel-bg-color);
+    border: 1px solid var(--panel-border-color);
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 12px;
+    color: var(--label-color);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 1000;
+  }
+  .shortcuts-hint.show {
+    opacity: 0.8;
+  }
+  .shortcuts-hint kbd {
+    background-color: var(--control-bg-color);
+    border: 1px solid var(--control-border-color);
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-family: monospace;
+    font-size: 11px;
+  }
+
+  /* Estilos mejorados para checkboxes */
+  .checkbox-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--control-bg-color);
+    border: 1px solid var(--control-border-color);
+    border-radius: 12px;
+    padding: 12px 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    user-select: none;
+  }
+  .checkbox-wrapper:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--accent-color);
+  }
+  .checkbox-wrapper.checked {
+    background: rgba(127, 235, 155, 0.1);
+    border-color: var(--accent-color);
+  }
+
+  .custom-checkbox {
+    position: relative;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--control-border-color);
+    border-radius: 6px;
+    background: transparent;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+  }
+  .checkbox-wrapper:hover .custom-checkbox {
+    border-color: var(--accent-color);
+  }
+  .checkbox-wrapper.checked .custom-checkbox {
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+  }
+  .custom-checkbox::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 6px;
+    width: 6px;
+    height: 10px;
+    border: solid var(--bg-color);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  .checkbox-wrapper.checked .custom-checkbox::after {
+    opacity: 1;
+  }
+
+  .checkbox-label {
+    color: var(--label-color);
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.3s ease;
+    flex-grow: 1;
+  }
+  .checkbox-wrapper:hover .checkbox-label {
+    color: var(--accent-color);
+  }
+
+  /* Ocultar checkbox nativo */
+  .control-group input[type="checkbox"] {
+    display: none;
+  }
+
+  /* Selector de fuentes mejorado */
+  .font-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 8px;
+    max-height: 200px;
+    overflow-y: auto;
+    padding: 8px;
+    background: var(--control-bg-color);
+    border: 1px solid var(--control-border-color);
+    border-radius: 12px;
+    margin-top: 8px;
+  }
+  
+  /* Estilos personalizados para scrollbars */
+  .font-grid::-webkit-scrollbar,
+  #menu-panel::-webkit-scrollbar,
+  #theme-list::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  .font-grid::-webkit-scrollbar-track,
+  #menu-panel::-webkit-scrollbar-track,
+  #theme-list::-webkit-scrollbar-track {
+    background: var(--control-bg-color);
+    border-radius: 4px;
+  }
+  
+  .font-grid::-webkit-scrollbar-thumb,
+  #menu-panel::-webkit-scrollbar-thumb,
+  #theme-list::-webkit-scrollbar-thumb {
+    background: var(--accent-color);
+    border-radius: 4px;
+    opacity: 0.7;
+  }
+  
+  .font-grid::-webkit-scrollbar-thumb:hover,
+  #menu-panel::-webkit-scrollbar-thumb:hover,
+  #theme-list::-webkit-scrollbar-thumb:hover {
+    background: var(--text-color);
+    opacity: 1;
+  }
+  
+  .font-option {
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--control-border-color);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    font-size: 12px;
+    color: var(--label-color);
+    position: relative;
+  }
+  
+  .font-option:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--accent-color);
+    transform: translateY(-1px);
+  }
+  
+  .font-option.selected {
+    background: var(--accent-color);
+    color: var(--bg-color);
+    border-color: var(--accent-color);
+  }
+  
+  .font-option .font-name {
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  
+  .font-option .font-preview {
+    font-size: 14px;
+    opacity: 0.8;
+  }
+
+  /* Selector de formato de fecha */
+  .date-format-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  
+  .date-format-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--control-bg-color);
+    border: 1px solid var(--control-border-color);
+    border-radius: 8px;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .date-format-option:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--accent-color);
+  }
+  
+  .date-format-option.selected {
+    background: rgba(127, 235, 155, 0.1);
+    border-color: var(--accent-color);
+  }
+  
+  .date-format-radio {
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--control-border-color);
+    border-radius: 50%;
+    position: relative;
+    transition: all 0.3s ease;
+  }
+  
+  .date-format-option:hover .date-format-radio {
+    border-color: var(--accent-color);
+  }
+  
+  .date-format-option.selected .date-format-radio {
+    border-color: var(--accent-color);
+  }
+  
+  .date-format-radio::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-color);
+    opacity: 0;
+    transform: translate(-50%, -50%);
+    transition: opacity 0.2s ease;
+  }
+  
+  .date-format-option.selected .date-format-radio::after {
+    opacity: 1;
+  }
+  
+  .date-format-label {
+    flex-grow: 1;
+    color: var(--label-color);
+    font-size: 13px;
+    font-weight: 500;
+  }
+  
+  .date-format-preview {
+    color: var(--label-color);
+    font-size: 11px;
+    opacity: 0.7;
+    font-style: italic;
+  }
+  
+  /* Nueva interfaz para el temporizador */
+  #timer-setter {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .time-part {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .time-input {
+    font-size: 3rem;
+    color: var(--label-color);
+    background: var(--control-bg-color);
+    padding: 10px 0;
+    border-radius: 12px;
+    width: 80px; /* Ancho unificado */
+    text-align: center;
+    border: 1px solid transparent;
+    font-family: inherit;
+    font-weight: 400; /* Peso normal para los números */
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+  .time-input::-webkit-outer-spin-button,
+  .time-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  .time-separator {
+    font-size: 3rem;
+    color: var(--label-color);
+    padding-bottom: 35px;
+  }
+  .arrow-btn {
+    background: none;
+    border: none;
+    color: var(--label-color);
+    font-size: 1.5rem;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.2s ease;
+  }
+  .arrow-btn:hover {
+    opacity: 1;
+  }
+
+  /* Media query para pantallas pequeñas */
+  @media (max-width: 600px) {
+    #ui-container { top: 15px; right: 15px; }
+    #mode-switcher { top: 15px; left: 15px; }
+    .ui-button { width: 45px; height: 45px; }
+    #menu-panel { width: calc(100% - 40px); }
+  }
+</style>
+</head>
+<body>
+
+<div id="settings-overlay"></div>
+
+<div id="ui-container">
+  <button id="menu-toggle" class="ui-button" aria-label="Abrir ajustes">
+    <svg viewBox="0 0 48 48">
+      <path d="M38,14H6v-4c0-2.2,1.8-4,4-4h32v4C42,12.2,40.2,14,38,14z M42,24v-4H10c-2.2,0-4,1.8-4,4v4h32C40.2,28,42,26.2,42,24z M42,38v-4H10c-2.2,0-4,1.8-4,4v4h32C40.2,42,42,40.2,42,38z"></path>
+    </svg>
+  </button>
+</div>
+
+<div id="mode-switcher">
+    <button class="mode-btn active" data-mode="reloj">Reloj</button>
+    <button class="mode-btn" data-mode="stopwatch">Cronómetro</button>
+    <button class="mode-btn" data-mode="timer">Temporizador</button>
+</div>
+
+<div id="menu-panel">
+  <button id="close-panel-btn" aria-label="Cerrar ajustes">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z"/></svg>
+  </button>
+  
+  <div class="control-group">
+    <label for="bg-color">Fondo</label>
+    <div class="picker-wrapper">
+      <input type="color" id="bg-color" value="#1a1a1a">
+      <input type="text" id="bg-hex" class="hex-input" value="#1a1a1a" maxlength="7">
+    </div>
+  </div>
+  <div class="control-group">
+    <label for="text-color">Texto</label>
+    <div class="picker-wrapper">
+      <input type="color" id="text-color" value="#7feb9b">
+      <input type="text" id="text-hex" class="hex-input" value="#7feb9b" maxlength="7">
+    </div>
+  </div>
+  <div class="control-group">
+    <label>Fuente</label>
+    <div class="font-grid" id="font-grid"></div>
+  </div>
+  
+  <div class="control-group">
+    <div class="checkbox-wrapper" id="time-format-wrapper">
+      <input type="checkbox" id="time-format-toggle">
+      <div class="custom-checkbox"></div>
+      <span class="checkbox-label">Formato 12 horas</span>
+    </div>
+  </div>
+  
+  <div class="control-group">
+    <div class="checkbox-wrapper" id="show-date-wrapper">
+      <input type="checkbox" id="show-date-toggle">
+      <div class="custom-checkbox"></div>
+      <span class="checkbox-label">Mostrar fecha</span>
+    </div>
+  </div>
+  
+  <div class="control-group" id="date-format-group" style="display: none;">
+    <label>Formato de fecha</label>
+    <div class="date-format-options">
+      <div class="date-format-option" data-format="long">
+        <div class="date-format-radio"></div>
+        <span class="date-format-label">Formato largo</span>
+        <span class="date-format-preview">lunes, 15 de enero de 2024</span>
+      </div>
+      <div class="date-format-option" data-format="short">
+        <div class="date-format-radio"></div>
+        <span class="date-format-label">Formato corto</span>
+        <span class="date-format-preview">15/01/2024</span>
+      </div>
+      <div class="date-format-option" data-format="medium">
+        <div class="date-format-radio"></div>
+        <span class="date-format-label">Formato medio</span>
+        <span class="date-format-preview">15 ene 2024</span>
+      </div>
+      <div class="date-format-option" data-format="weekday">
+        <div class="date-format-radio"></div>
+        <span class="date-format-label">Solo día</span>
+        <span class="date-format-preview">lunes</span>
+      </div>
+      <div class="date-format-option" data-format="numeric">
+        <div class="date-format-radio"></div>
+        <span class="date-format-label">Numérico</span>
+        <span class="date-format-preview">15-01-2024</span>
+      </div>
+    </div>
+  </div>
+  
+  <div class="control-group">
+    <div class="checkbox-wrapper" id="show-progress-wrapper">
+      <input type="checkbox" id="show-progress-toggle" checked>
+      <div class="custom-checkbox"></div>
+      <span class="checkbox-label">Mostrar barra de progreso del temporizador</span>
+    </div>
+  </div>
+  
+  <hr class="divider">
+  
+  <div class="theme-manager">
+    <h3>Mis Temas</h3>
+    <div id="theme-list"></div>
+    <div class="control-group">
+        <label for="theme-name-input">Nombre del Tema</label>
+        <div class="save-theme-controls">
+            <input type="text" id="theme-name-input" placeholder="Ej: Tema Neón">
+            <button id="save-theme-btn">Guardar</button>
+        </div>
+    </div>
+  </div>
+
+  <button id="reset-btn">Reiniciar Ajustes</button>
+</div>
+
+<div id="main-display">
+    <div id="reloj-container" class="display-mode active">
+        <div id="date-display" class="date-display" style="display: none;"></div>
+        <div id="reloj"></div>
+    </div>
+    <div id="stopwatch-container" class="display-mode">
+        <div id="stopwatch-display">00:00:00</div>
+        <div class="controls">
+            <button id="start-stopwatch-btn" class="control-btn">Iniciar</button>
+            <button id="reset-stopwatch-btn" class="control-btn">Reiniciar</button>
+        </div>
+    </div>
+    <div id="timer-container" class="display-mode">
+        <div class="preset-buttons">
+            <button class="preset-btn" data-minutes="1" data-seconds="0">1 min</button>
+            <button class="preset-btn" data-minutes="5" data-seconds="0">5 min</button>
+            <button class="preset-btn" data-minutes="10" data-seconds="0">10 min</button>
+            <button class="preset-btn" data-minutes="15" data-seconds="0">15 min</button>
+            <button class="preset-btn" data-minutes="30" data-seconds="0">30 min</button>
+            <button class="preset-btn" data-minutes="0" data-seconds="30">30 seg</button>
+        </div>
+        <div id="timer-setter">
+            <div class="time-part">
+                <button class="arrow-btn" data-unit="minutes" data-change="1">▲</button>
+                <input type="text" class="time-input" id="timer-minutes-input" value="05" maxlength="2">
+                <button class="arrow-btn" data-unit="minutes" data-change="-1">▼</button>
+            </div>
+            <span class="time-separator">:</span>
+            <div class="time-part">
+                <button class="arrow-btn" data-unit="seconds" data-change="1">▲</button>
+                <input type="text" class="time-input" id="timer-seconds-input" value="00" maxlength="2">
+                <button class="arrow-btn" data-unit="seconds" data-change="-1">▼</button>
+            </div>
+        </div>
+        <div id="timer-display" style="display: none;">05:00</div>
+        <div class="progress-container" id="timer-progress" style="display: none;">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <div class="controls">
+            <button id="start-timer-btn" class="control-btn">Iniciar</button>
+            <button id="reset-timer-btn" class="control-btn">Reiniciar</button>
+        </div>
+    </div>
+</div>
+
+<button id="fullscreen-toggle" aria-label="Pantalla completa">
+    <svg viewBox="0 0 24 24">
+        <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
+    </svg>
+</button>
+
+<div class="shortcuts-hint" id="shortcuts-hint">
+    <kbd>Espacio</kbd> Iniciar/Pausar • <kbd>R</kbd> Reiniciar • <kbd>F</kbd> Pantalla completa
+</div>
+
+<script>
+  // --- ELEMENTOS DEL DOM ---
+  const bodyElement = document.body;
+  const relojElement = document.getElementById('reloj');
+  const menuToggle = document.getElementById('menu-toggle');
+  const settingsOverlay = document.getElementById('settings-overlay');
+  const closePanelBtn = document.getElementById('close-panel-btn');
+  const bgColorPicker = document.getElementById('bg-color');
+  const textColorPicker = document.getElementById('text-color');
+  const htmlElement = document.documentElement;
+  const bgHexInput = document.getElementById('bg-hex');
+  const textHexInput = document.getElementById('text-hex');
+  const fontSelector = document.getElementById('font-selector');
+  const resetBtn = document.getElementById('reset-btn');
+  const themeListContainer = document.getElementById('theme-list');
+  const themeNameInput = document.getElementById('theme-name-input');
+  const saveThemeBtn = document.getElementById('save-theme-btn');
+  const modeSwitcher = document.getElementById('mode-switcher');
+  const displayModes = document.querySelectorAll('.display-mode');
+  const timeFormatToggle = document.getElementById('time-format-toggle');
+  const showDateToggle = document.getElementById('show-date-toggle');
+  const dateDisplay = document.getElementById('date-display');
+  const fullscreenToggle = document.getElementById('fullscreen-toggle');
+  const shortcutsHint = document.getElementById('shortcuts-hint');
+  const progressBar = document.getElementById('progress-bar');
+  const timerProgress = document.getElementById('timer-progress');
+
+  // --- LÓGICA DE FUENTES ---
+  const fonts = [
+    { name: 'Orbitron', family: "'Orbitron', sans-serif" }, { name: 'Michroma', family: "'Michroma', sans-serif" },
+    { name: 'Audiowide', family: "'Audiowide', cursive" }, { name: 'Quantico', family: "'Quantico', sans-serif" },
+    { name: 'Zen Dots', family: "'Zen Dots', cursive" }, { name: 'Geo', family: "'Geo', sans-serif" },
+    { name: 'Saira Stencil One', family: "'Saira Stencil One', cursive" }, { name: 'Bruno Ace SC', family: "'Bruno Ace SC', cursive" },
+    { name: 'Silkscreen', family: "'Silkscreen', cursive" }, { name: 'Chokokutai', family: "'Chokokutai', cursive" },
+    { name: 'Hubot Sans', family: "'Hubot Sans', sans-serif" }, { name: 'Doto', family: "'Doto', sans-serif" },
+    { name: 'Unbounded', family: "'Unbounded', cursive" }, { name: 'Fugaz One', family: "'Fugaz One', cursive" },
+    { name: 'Vibur', family: "'Vibur', cursive" }, { name: 'A Letter From a Friend', family: "'A Letter From a Friend', cursive" },
+    { name: 'DS-Digital', family: "'DS-Digital', sans-serif" }, { name: 'LVDC Game Over', family: "'LVDC Game Over', sans-serif" },
+    { name: 'Rush Flow', family: "'Rush Flow', cursive" }, { name: 'Graffiti Youth', family: "'Graffiti Youth', sans-serif" },
+    { name: 'Da Sei Nei', family: "'Da Sei Nei', sans-serif" }, { name: 'Super Mario 256', family: "'Super Mario 256', sans-serif" },
+    { name: 'Distortion Dos Analogue', family: "'Distortion Dos Analogue', sans-serif" }, { name: 'Metal Lord', family: "'Metal Lord', sans-serif" },
+    { name: 'Le Jour Serif', family: "'Le Jour Serif', serif" }, { name: 'Magazine Letter', family: "'Magazine Letter', sans-serif" },
+    { name: 'Zondrone', family: "'Zondrone', sans-serif" }, { name: 'Danfo', family: "'Danfo', cursive" },
+    { name: 'Geostar', family: "'Geostar', cursive" }, { name: 'Gloria Hallelujah', family: "'Gloria Hallelujah', cursive" },
+    { name: 'Just Another Hand', family: "'Just Another Hand', cursive" }, { name: 'Kablammo', family: "'Kablammo', cursive" },
+    { name: 'Londrina Sketch', family: "'Londrina Sketch', cursive" }, { name: 'Pirata One', family: "'Pirata One', cursive" },
+    { name: 'Pricedown (GTA)', family: "'Pricedown Bl', sans-serif" }, { name: 'Comic Sans', family: "'Comic Sans', cursive" },
+    { name: 'Florisa', family: "'Florisa', cursive" }, { name: 'Heathergreen', family: "'Heathergreen', cursive" },
+    { name: 'RD Coarse', family: "'RD Coarse', sans-serif" }, { name: 'Galaxia', family: "'Galaxia', cursive" },
+    { name: 'Ayana', family: "'Ayana', cursive" }, { name: 'Stockport SS2', family: "'Stockport SS2', sans-serif" },
+    { name: 'Iconoplastic', family: "'Iconoplastic', sans-serif" }, { name: 'Coyote Serif', family: "'Coyote Serif', serif" },
+    { name: 'Redrum', family: "'Redrum', cursive" }, { name: 'MUNO', family: "'MUNO', sans-serif" },
+    { name: 'Urban Love Solid', family: "'Urban Love Solid', cursive" }, { name: 'Rockfull', family: "'Rockfull', cursive" },
+    { name: 'Infinegarian Handwritten', family: "'Infinegarian Handwritten', cursive" }, { name: 'Deadly Ground', family: "'Deadly Ground', cursive" },
+    { name: 'Segment 7', family: "'Segment 7', sans-serif" }, { name: 'War Ear', family: "'War Ear', sans-serif" },
+    { name: 'Benori', family: "'Benori', sans-serif" }, { name: 'Steam Base', family: "'Steam Base', sans-serif" },
+    { name: 'Glitch Gremlin', family: "'Glitch Gremlin', cursive" }, { name: 'Domino', family: "'Domino', cursive" },
+    { name: 'Classic Crazy Cartoons', family: "'Classic Crazy Cartoons', cursive" }, { name: 'Stone Echos', family: "'Stone Echos', serif" },
+    { name: 'Meltburn', family: "'Meltburn', cursive" }, { name: 'Riesling', family: "'Riesling', cursive" },
+    { name: 'Cabbagetown', family: "'Cabbagetown', cursive" }
+  ];
+
+  // --- VARIABLES GLOBALES ---
+  let is12HourFormat = false;
+  let showDate = false;
+  let showProgress = true;
+  let dateFormat = 'long';
+  let currentFontFamily = fonts[0].family;
+  let isFullscreen = false;
+  let timerInitialSeconds = 0;
+
+  // --- LÓGICA DEL RELOJ ---
+  let clockInterval;
+  function startClock() {
+    stopClock();
+    actualizarReloj();
+    clockInterval = setInterval(actualizarReloj, 1000);
+  }
+  function stopClock() {
+    clearInterval(clockInterval);
+  }
+  function actualizarReloj() {
+    const ahora = new Date();
+    let horas = ahora.getHours();
+    const minutos = String(ahora.getMinutes()).padStart(2, '0');
+    const segundos = String(ahora.getSeconds()).padStart(2, '0');
+    
+    let timeString;
+    if (is12HourFormat) {
+      const ampm = horas >= 12 ? 'PM' : 'AM';
+      horas = horas % 12;
+      horas = horas ? horas : 12; // 0 should be 12
+      timeString = `${String(horas).padStart(2, '0')}:${minutos}:${segundos} ${ampm}`;
+    } else {
+      timeString = `${String(horas).padStart(2, '0')}:${minutos}:${segundos}`;
+    }
+    
+    relojElement.textContent = timeString;
+    
+    // Update date display
+    if (showDate) {
+      dateDisplay.textContent = getFormattedDate(dateFormat);
+      dateDisplay.style.display = 'block';
+    } else {
+      dateDisplay.style.display = 'none';
+    }
+  }
+
+  // --- FUNCIONES DE FORMATO Y FECHA ---
+  function toggleTimeFormat() {
+    is12HourFormat = timeFormatToggle.checked;
+    actualizarReloj();
+    saveSettings();
+  }
+
+  function toggleDateDisplay() {
+    showDate = showDateToggle.checked;
+    actualizarReloj();
+    saveSettings();
+  }
+
+  // --- FUNCIONES DE PANTALLA COMPLETA ---
+  function toggleFullscreen() {
+    if (!isFullscreen) {
+      if (document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen();
+      } else if (document.documentElement.webkitRequestFullscreen) {
+        document.documentElement.webkitRequestFullscreen();
+      } else if (document.documentElement.msRequestFullscreen) {
+        document.documentElement.msRequestFullscreen();
+      }
+    } else {
+      if (document.exitFullscreen) {
+        document.exitFullscreen();
+      } else if (document.webkitExitFullscreen) {
+        document.webkitExitFullscreen();
+      } else if (document.msExitFullscreen) {
+        document.msExitFullscreen();
+      }
+    }
+  }
+
+  function handleFullscreenChange() {
+    isFullscreen = !!(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement);
+    bodyElement.classList.toggle('fullscreen', isFullscreen);
+    
+    if (isFullscreen) {
+      shortcutsHint.classList.add('show');
+      setTimeout(() => shortcutsHint.classList.remove('show'), 3000);
+    }
+  }
+
+  // --- ATAJOS DE TECLADO ---
+  function handleKeyPress(e) {
+    if (bodyElement.classList.contains('panel-open')) return;
+    
+    switch(e.code) {
+      case 'Space':
+        e.preventDefault();
+        const activeMode = document.querySelector('.mode-btn.active').dataset.mode;
+        if (activeMode === 'stopwatch') {
+          if (stopwatchRunning) stopStopwatch();
+          else startStopwatch();
+        } else if (activeMode === 'timer') {
+          if (timerRunning) stopTimer();
+          else startTimer();
+        }
+        break;
+      case 'KeyR':
+        e.preventDefault();
+        const currentMode = document.querySelector('.mode-btn.active').dataset.mode;
+        if (currentMode === 'stopwatch') {
+          resetStopwatch();
+        } else if (currentMode === 'timer') {
+          resetTimer();
+        }
+        break;
+      case 'KeyF':
+        e.preventDefault();
+        toggleFullscreen();
+        break;
+    }
+  }
+
+  // --- ANIMACIONES ---
+  function addFadeInAnimation(element) {
+    element.classList.remove('fade-in');
+    void element.offsetWidth; // Force reflow
+    element.classList.add('fade-in');
+  }
+
+  function addPulseAnimation(element) {
+    element.classList.add('pulse-animation');
+    setTimeout(() => element.classList.remove('pulse-animation'), 3000);
+  }
+  
+  // --- NUEVA LÓGICA DE SELECTOR DE FUENTES ---
+  function populateFontGrid() {
+    const fontGrid = document.getElementById('font-grid');
+    fontGrid.innerHTML = '';
+    
+    fonts.forEach((font, index) => {
+      const fontOption = document.createElement('div');
+      fontOption.className = 'font-option';
+      fontOption.dataset.fontFamily = font.family;
+      fontOption.innerHTML = `
+        <div class="font-name">${font.name}</div>
+        <div class="font-preview" style="font-family: ${font.family};">Aa</div>
+      `;
+      
+      if (font.family === currentFontFamily) {
+        fontOption.classList.add('selected');
+      }
+      
+      fontOption.addEventListener('click', () => {
+        // Remover selección anterior
+        document.querySelectorAll('.font-option').forEach(opt => opt.classList.remove('selected'));
+        // Seleccionar nueva fuente
+        fontOption.classList.add('selected');
+        currentFontFamily = font.family;
+        
+        // Aplicar fuente
+        [relojElement, document.getElementById('stopwatch-display'), document.getElementById('timer-display')].forEach(el => {
+          el.style.fontFamily = font.family;
+        });
+        
+        saveSettings();
+      });
+      
+      fontGrid.appendChild(fontOption);
+    });
+  }
+
+  // Versión optimizada con carga perezosa de previews
+  function populateFontGridOptimized() {
+    const fontGrid = document.getElementById('font-grid');
+    fontGrid.innerHTML = '';
+
+    fonts.forEach((font, index) => {
+      const fontOption = document.createElement('div');
+      fontOption.className = 'font-option';
+      fontOption.dataset.fontFamily = font.family;
+
+      const eager = index < 8; // solo los 8 primeros cargan inmediatamente
+      const nameDiv = document.createElement('div');
+      nameDiv.className = 'font-name';
+      nameDiv.textContent = font.name;
+      const previewDiv = document.createElement('div');
+      previewDiv.className = 'font-preview';
+      if (eager) { previewDiv.style.fontFamily = font.family; } else { previewDiv.dataset.fontFamily = font.family; }
+      previewDiv.textContent = 'Aa';
+      fontOption.appendChild(nameDiv);
+      fontOption.appendChild(previewDiv);
+
+      if (font.family === currentFontFamily) {
+        fontOption.classList.add('selected');
+      }
+
+      fontOption.addEventListener('click', () => {
+        document.querySelectorAll('.font-option').forEach(opt => opt.classList.remove('selected'));
+        fontOption.classList.add('selected');
+        currentFontFamily = font.family;
+        [relojElement, document.getElementById('stopwatch-display'), document.getElementById('timer-display')].forEach(el => {
+          el.style.fontFamily = font.family;
+        });
+        saveSettings();
+      });
+
+      // Carga bajo demanda al pasar el ratón
+      fontOption.addEventListener('mouseenter', () => {
+        const pv = fontOption.querySelector('.font-preview');
+        if (pv && pv.dataset.fontFamily) {
+          pv.style.fontFamily = pv.dataset.fontFamily;
+          pv.removeAttribute('data-font-family');
+        }
+      });
+
+      fontGrid.appendChild(fontOption);
+    });
+
+    setupFontPreviewLazyLoad();
+  }
+
+  // Lazy-load para previews de fuentes dentro del panel
+  function setupFontPreviewLazyLoad() {
+    const container = document.getElementById('menu-panel');
+    const previews = document.querySelectorAll('.font-preview[data-font-family]');
+    if (!('IntersectionObserver' in window) || previews.length === 0) return;
+    const io = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const fam = el.dataset.fontFamily;
+          if (fam) {
+            el.style.fontFamily = fam;
+            el.removeAttribute('data-font-family');
+          }
+          obs.unobserve(el);
+        }
+      });
+    }, { root: container, rootMargin: '120px 0px' });
+
+    previews.forEach(el => io.observe(el));
+  }
+
+  // --- LÓGICA DE FORMATO DE FECHA ---
+  function getFormattedDate(format) {
+    const now = new Date();
+    
+    switch(format) {
+      case 'long':
+        return now.toLocaleDateString('es-ES', { 
+          weekday: 'long', 
+          year: 'numeric', 
+          month: 'long', 
+          day: 'numeric' 
+        });
+      case 'short':
+        return now.toLocaleDateString('es-ES', { 
+          day: '2-digit', 
+          month: '2-digit', 
+          year: 'numeric' 
+        });
+      case 'medium':
+        return now.toLocaleDateString('es-ES', { 
+          day: 'numeric', 
+          month: 'short', 
+          year: 'numeric' 
+        });
+      case 'weekday':
+        return now.toLocaleDateString('es-ES', { weekday: 'long' });
+      case 'numeric':
+        const day = String(now.getDate()).padStart(2, '0');
+        const month = String(now.getMonth() + 1).padStart(2, '0');
+        const year = now.getFullYear();
+        return `${day}-${month}-${year}`;
+      default:
+        return now.toLocaleDateString('es-ES', { 
+          weekday: 'long', 
+          year: 'numeric', 
+          month: 'long', 
+          day: 'numeric' 
+        });
+    }
+  }
+
+  function setupDateFormatSelector() {
+    const dateFormatOptions = document.querySelectorAll('.date-format-option');
+    
+    dateFormatOptions.forEach(option => {
+      option.addEventListener('click', () => {
+        // Remover selección anterior
+        dateFormatOptions.forEach(opt => opt.classList.remove('selected'));
+        // Seleccionar nuevo formato
+        option.classList.add('selected');
+        dateFormat = option.dataset.format;
+        
+        // Actualizar reloj inmediatamente
+        actualizarReloj();
+        saveSettings();
+      });
+    });
+    
+    // Seleccionar formato por defecto
+    document.querySelector(`[data-format="${dateFormat}"]`).classList.add('selected');
+  }
+
+  function toggleDateFormatVisibility() {
+    const dateFormatGroup = document.getElementById('date-format-group');
+    dateFormatGroup.style.display = showDate ? 'block' : 'none';
+  }
+
+  function toggleProgressBarSetting() {
+    showProgress = document.getElementById('show-progress-toggle').checked;
+    saveSettings();
+  }
+
+  // --- LÓGICA DE COLORES Y PERSISTENCIA ---
+  const defaultSettings = {
+      bgColor: '#1a1a1a',
+      textColor: '#7feb9b',
+      fontFamily: fonts[0].family,
+      activeMode: 'reloj'
+  };
+
+  const setCssVar = (property, value) => htmlElement.style.setProperty(property, value);
+
+  function hexToRgb(hex) {
+    let r = 0, g = 0, b = 0;
+    if (hex.length == 4) { r = "0x" + hex[1] + hex[1]; g = "0x" + hex[2] + hex[2]; b = "0x" + hex[3] + hex[3]; }
+    else if (hex.length == 7) { r = "0x" + hex[1] + hex[2]; g = "0x" + hex[3] + hex[4]; b = "0x" + hex[5] + hex[6]; }
+    return { r: +r, g: +g, b: +b };
+  }
+
+  function updateThemeColors(bgColor, textColor) {
+    const bgRgb = hexToRgb(bgColor);
+    const isDarkBg = (bgRgb.r * 0.299 + bgRgb.g * 0.587 + bgRgb.b * 0.114) < 140;
+    setCssVar('--bg-color', bgColor); setCssVar('--text-color', textColor); setCssVar('--accent-color', textColor);
+    if (isDarkBg) {
+      setCssVar('--panel-bg-color', `rgba(${bgRgb.r + 10}, ${bgRgb.g + 10}, ${bgRgb.b + 10}, 0.7)`);
+      setCssVar('--panel-border-color', 'rgba(255, 255, 255, 0.15)'); setCssVar('--control-bg-color', 'rgba(0, 0, 0, 0.35)');
+      setCssVar('--control-border-color', 'rgba(255, 255, 255, 0.1)'); setCssVar('--label-color', '#e0e0e0');
+    } else {
+      setCssVar('--panel-bg-color', `rgba(${bgRgb.r - 10}, ${bgRgb.g - 10}, ${bgRgb.b - 10}, 0.7)`);
+      setCssVar('--panel-border-color', 'rgba(0, 0, 0, 0.1)'); setCssVar('--control-bg-color', 'rgba(255, 255, 255, 0.35)');
+      setCssVar('--control-border-color', 'rgba(0, 0, 0, 0.1)'); setCssVar('--label-color', '#1f1f1f');
+    }
+    const buttonBg = isDarkBg ? `rgba(${bgRgb.r + 40}, ${bgRgb.g + 40}, ${bgRgb.b + 40}, 1)` : `rgba(${bgRgb.r - 40}, ${bgRgb.g - 40}, ${bgRgb.b - 40}, 1)`;
+    setCssVar('--button-bg-color', buttonBg);
+  }
+
+  function syncInputs() {
+    const bgColor = bgColorPicker.value;
+    const textColor = textColorPicker.value;
+    bgHexInput.value = bgColor; textHexInput.value = textColor;
+    updateThemeColors(bgColor, textColor);
+  }
+  
+  function syncHexToPicker(hexInput, picker) {
+      let value = hexInput.value;
+      if (!value.startsWith('#')) value = '#' + value;
+      if (value.length === 7 && /^#[0-9a-f]{6}$/i.test(value)) {
+          picker.value = value;
+          picker.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+  }
+  
+  function saveCurrentSettings() {
+    const settings = { 
+        bgColor: bgColorPicker.value, 
+        textColor: textColorPicker.value, 
+        fontFamily: fontSelector.value,
+        activeMode: document.querySelector('.mode-btn.active').dataset.mode
+    };
+    localStorage.setItem('relojSettings', JSON.stringify(settings));
+  }
+
+  function loadCurrentSettings() {
+    const savedSettings = JSON.parse(localStorage.getItem('relojSettings'));
+    const settings = { ...defaultSettings, ...savedSettings };
+    applySettings(settings);
+    switchMode(settings.activeMode);
+  }
+
+  function applySettings(settings) {
+    bgColorPicker.value = settings.bgColor || defaultSettings.bgColor;
+    textColorPicker.value = settings.textColor || defaultSettings.textColor;
+    currentFontFamily = settings.fontFamily || defaultSettings.fontFamily;
+    
+    // Aplicar colores y fuentes inmediatamente
+    [relojElement, document.getElementById('stopwatch-display'), document.getElementById('timer-display')].forEach(el => {
+        el.style.fontFamily = currentFontFamily;
+    });
+    
+    // Aplicar configuraciones adicionales si existen
+    if (settings.is12HourFormat !== undefined) {
+      is12HourFormat = settings.is12HourFormat;
+      timeFormatToggle.checked = is12HourFormat;
+      document.getElementById('time-format-wrapper').classList.toggle('checked', is12HourFormat);
+    }
+    
+    if (settings.showDate !== undefined) {
+      showDate = settings.showDate;
+      showDateToggle.checked = showDate;
+      document.getElementById('show-date-wrapper').classList.toggle('checked', showDate);
+      toggleDateFormatVisibility();
+    }
+    
+    if (settings.dateFormat) {
+      dateFormat = settings.dateFormat;
+      // Actualizar selector de formato de fecha
+      document.querySelectorAll('.date-format-option').forEach(opt => opt.classList.remove('selected'));
+      const selectedOption = document.querySelector(`[data-format="${dateFormat}"]`);
+      if (selectedOption) selectedOption.classList.add('selected');
+    }
+    
+    if (settings.showProgress !== undefined) {
+      showProgress = settings.showProgress;
+      document.getElementById('show-progress-toggle').checked = showProgress;
+      document.getElementById('show-progress-wrapper').classList.toggle('checked', showProgress);
+    }
+    
+    // Actualizar selector de fuente visual
+    document.querySelectorAll('.font-option').forEach(opt => opt.classList.remove('selected'));
+    const selectedFont = document.querySelector(`[data-font-family="${currentFontFamily}"]`);
+    if (selectedFont) selectedFont.classList.add('selected');
+    
+    syncInputs();
+  }
+
+  function resetSettings() {
+    localStorage.removeItem('relojSettings');
+    applySettings(defaultSettings);
+  }
+
+  // --- LÓGICA DEL SISTEMA DE TEMAS ---
+  let themes = [];
+
+  function renderThemeList() {
+    themeListContainer.innerHTML = '';
+    themes.forEach((theme, index) => {
+        const item = document.createElement('div');
+        item.className = 'theme-item';
+        item.innerHTML = `
+            <span class="theme-name">${theme.name}</span>
+            <div class="theme-actions">
+                <button title="Actualizar" data-action="update" data-index="${index}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M48.5 224H40c-13.3 0-24-10.7-24-24V72c0-9.7 5.8-18.5 14.8-22.2s19.3-1.7 26.2 5.2L98.6 96.6c87.6-86.5 228.7-86.2 315.8 1c87.5 87.5 87.5 229.3 0 316.8s-229.3 87.5-316.8 0c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0c62.5 62.5 163.8 62.5 226.3 0s62.5-163.8 0-226.3c-62.2-62.2-162.7-62.5-225.3-1L185 183c6.9 6.9 8.9 17.2 5.2 26.2s-12.5 14.8-22.2 14.8H48.5z"/></svg></button>
+                <button title="Renombrar" data-action="rename" data-index="${index}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M471.6 21.7c-21.9-21.9-57.3-21.9-79.2 0L362.3 51.7l97.9 97.9 30.1-30.1c21.9-21.9 21.9-57.3 0-79.2L471.6 21.7zm-299.2 220c-6.1 6.1-10.8 13.6-13.5 21.9l-29.6 88.8c-2.9 8.6-.6 18.1 5.8 24.6s15.9 8.7 24.6 5.8l88.8-29.6c8.2-2.7 15.7-7.4 21.9-13.5L437.7 172.3 339.7 74.3 172.4 241.7zM96 64C43 64 0 107 0 160V416c0 53 43 96 96 96H352c53 0 96-43 96-96V320c0-17.7-14.3-32-32-32s-32 14.3-32 32v96c0 17.7-14.3 32-32 32H96c-17.7 0-32-14.3-32-32V160c0-17.7 14.3-32 32-32h96c17.7 0 32-14.3 32-32s-14.3-32-32-32H96z"/></svg></button>
+                <button title="Eliminar" data-action="delete" data-index="${index}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M135.2 17.7L128 32H32C14.3 32 0 46.3 0 64S14.3 96 32 96H416c17.7 0 32-14.3 32-32s-14.3-32-32-32H320l-7.2-14.3C307.4 6.8 296.3 0 284.2 0H163.8c-12.1 0-23.2 6.8-28.6 17.7zM416 128H32L53.2 467c1.6 25.3 22.6 45 47.9 45H346.9c25.3 0 46.3-19.7 47.9-45L416 128z"/></svg></button>
+            </div>
+        `;
+        item.addEventListener('click', (e) => {
+            if (e.target.closest('.theme-actions')) return;
+            applySettings(themes[index].settings);
+            saveCurrentSettings();
+        });
+        themeListContainer.appendChild(item);
+    });
+  }
+
+  function handleThemeAction(e) {
+    const button = e.target.closest('button');
+    if (!button) return;
+    const { action, index } = button.dataset;
+    const themeIndex = parseInt(index);
+
+    switch (action) {
+        case 'update':
+            themes[themeIndex].settings = { 
+                bgColor: bgColorPicker.value, 
+                textColor: textColorPicker.value, 
+                fontFamily: currentFontFamily,
+                is12HourFormat: is12HourFormat,
+                showDate: showDate,
+                dateFormat: dateFormat,
+                showProgress: showProgress
+            };
+            break;
+        case 'rename':
+            const newName = prompt('Introduce el nuevo nombre para el tema:', themes[themeIndex].name);
+            if (newName && newName.trim() !== '') {
+                themes[themeIndex].name = newName.trim();
+            }
+            break;
+        case 'delete':
+            themes.splice(themeIndex, 1);
+            break;
+    }
+    saveThemesToStorage();
+    renderThemeList();
+  }
+
+  function saveThemesToStorage() {
+    localStorage.setItem('relojThemes', JSON.stringify(themes));
+  }
+
+  function loadThemesFromStorage() {
+    themes = JSON.parse(localStorage.getItem('relojThemes')) || [];
+    renderThemeList();
+  }
+
+  function saveNewTheme() {
+    const name = themeNameInput.value.trim();
+    if (!name) return;
+    
+    themes.push({
+        name: name,
+        settings: { 
+            bgColor: bgColorPicker.value, 
+            textColor: textColorPicker.value, 
+            fontFamily: currentFontFamily,
+            is12HourFormat: is12HourFormat,
+            showDate: showDate,
+            dateFormat: dateFormat,
+            showProgress: showProgress
+        }
+    });
+    themeNameInput.value = '';
+    saveThemesToStorage();
+    renderThemeList();
+  }
+
+
+  // --- LÓGICA DEL PANEL MODAL ---
+  const openPanel = () => { bodyElement.classList.add('panel-open'); setupFontPreviewLazyLoad(); };
+  const closePanel = () => bodyElement.classList.remove('panel-open');
+
+  // --- LÓGICA DE CAMBIO DE MODO ---
+  function switchMode(mode) {
+    displayModes.forEach(el => el.classList.remove('active'));
+    document.getElementById(`${mode}-container`).classList.add('active');
+    
+    document.querySelectorAll('.mode-btn').forEach(btn => btn.classList.remove('active'));
+    document.querySelector(`.mode-btn[data-mode="${mode}"]`).classList.add('active');
+
+    stopStopwatch();
+    stopTimer();
+    if (mode === 'reloj') startClock();
+
+    saveCurrentSettings();
+  }
+
+  // --- LÓGICA DEL CRONÓMETRO ---
+  const stopwatchDisplay = document.getElementById('stopwatch-display');
+  const startStopwatchBtn = document.getElementById('start-stopwatch-btn');
+  const resetStopwatchBtn = document.getElementById('reset-stopwatch-btn');
+  let stopwatchInterval, stopwatchStartTime, stopwatchElapsedTime = 0, stopwatchRunning = false;
+
+  function formatStopwatchTime(ms) {
+    const totalSeconds = Math.floor(ms / 1000);
+    const hours = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
+    const minutes = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
+    const seconds = String(totalSeconds % 60).padStart(2, '0');
+    return `${hours}:${minutes}:${seconds}`;
+  }
+
+  function startStopwatch() {
+    if (stopwatchRunning) return;
+    stopwatchRunning = true;
+    startStopwatchBtn.textContent = 'Pausar';
+    stopwatchStartTime = Date.now() - stopwatchElapsedTime;
+    stopwatchInterval = setInterval(() => {
+        stopwatchElapsedTime = Date.now() - stopwatchStartTime;
+        stopwatchDisplay.textContent = formatStopwatchTime(stopwatchElapsedTime);
+    }, 1000);
+  }
+
+  function stopStopwatch() {
+    if (!stopwatchRunning) return;
+    stopwatchRunning = false;
+    startStopwatchBtn.textContent = 'Continuar';
+    clearInterval(stopwatchInterval);
+  }
+
+  function resetStopwatch() {
+    stopStopwatch();
+    stopwatchElapsedTime = 0;
+    stopwatchDisplay.textContent = '00:00:00';
+    startStopwatchBtn.textContent = 'Iniciar';
+  }
+
+  // --- LÓGICA DEL TEMPORIZADOR ---
+  const timerDisplay = document.getElementById('timer-display');
+  const timerSetter = document.getElementById('timer-setter');
+  const startTimerBtn = document.getElementById('start-timer-btn');
+  const resetTimerBtn = document.getElementById('reset-timer-btn');
+  const timerMinutesInput = document.getElementById('timer-minutes-input');
+  const timerSecondsInput = document.getElementById('timer-seconds-input');
+  let timerInterval, timerTotalSeconds, timerRunning = false;
+  let timerSetMinutes = 5;
+  let timerSetSeconds = 0;
+
+  function updateTimerSetterDisplay() {
+      timerMinutesInput.value = String(timerSetMinutes).padStart(2, '0');
+      timerSecondsInput.value = String(timerSetSeconds).padStart(2, '0');
+  }
+
+  function changeTime(unit, change) {
+      if (timerRunning) return;
+      if (unit === 'minutes') {
+          timerSetMinutes += change;
+          if (timerSetMinutes > 99) timerSetMinutes = 0;
+          if (timerSetMinutes < 0) timerSetMinutes = 99;
+      } else if (unit === 'seconds') {
+          timerSetSeconds += change;
+          if (timerSetSeconds > 59) timerSetSeconds = 0;
+          if (timerSetSeconds < 0) timerSetSeconds = 59;
+      }
+      updateTimerSetterDisplay();
+  }
+
+  function startTimer() {
+    if (timerRunning) return;
+    timerSetMinutes = parseInt(timerMinutesInput.value) || 0;
+    timerSetSeconds = parseInt(timerSecondsInput.value) || 0;
+    timerTotalSeconds = (timerSetMinutes * 60) + timerSetSeconds;
+    if (timerTotalSeconds <= 0) return;
+    
+    timerRunning = true;
+    timerSetter.style.display = 'none';
+    timerDisplay.style.display = 'block';
+    startTimerBtn.textContent = 'Pausar';
+    updateTimer();
+    timerInterval = setInterval(updateTimer, 1000);
+  }
+
+  function stopTimer() {
+    if (!timerRunning) return;
+    timerRunning = false;
+    startTimerBtn.textContent = 'Continuar';
+    clearInterval(timerInterval);
+  }
+  
+  function updateTimer() {
+    if (timerTotalSeconds < 0) {
+        stopTimer();
+        resetTimer();
+        return;
+    }
+    const minutes = Math.floor(timerTotalSeconds / 60);
+    const seconds = timerTotalSeconds % 60;
+    timerDisplay.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+    timerTotalSeconds--;
+  }
+
+  function resetTimer() {
+    stopTimer();
+    timerSetter.style.display = 'flex';
+    timerDisplay.style.display = 'none';
+    startTimerBtn.textContent = 'Iniciar';
+    timerSetMinutes = 5;
+    timerSetSeconds = 0;
+    updateTimerSetterDisplay();
+  }
+
+
+  // --- FUNCIONES AUXILIARES PARA CONFIGURACIÓN ---
+  function saveSettings() {
+    const settings = {
+      bgColor: bgColorPicker.value,
+      textColor: textColorPicker.value,
+      fontFamily: currentFontFamily,
+      activeMode: document.querySelector('.mode-btn.active').dataset.mode,
+      is12HourFormat: is12HourFormat,
+      showDate: showDate,
+      dateFormat: dateFormat,
+      showProgress: showProgress
+    };
+    localStorage.setItem('relojSettings', JSON.stringify(settings));
+  }
+
+  function loadSettings() {
+    const savedSettings = JSON.parse(localStorage.getItem('relojSettings'));
+    if (savedSettings) {
+      is12HourFormat = savedSettings.is12HourFormat || false;
+      showDate = savedSettings.showDate || false;
+      dateFormat = savedSettings.dateFormat || 'long';
+      showProgress = savedSettings.showProgress !== undefined ? savedSettings.showProgress : true;
+      currentFontFamily = savedSettings.fontFamily || fonts[0].family;
+      
+      timeFormatToggle.checked = is12HourFormat;
+      showDateToggle.checked = showDate;
+      document.getElementById('show-progress-toggle').checked = showProgress;
+      
+      // Actualizar estado visual de los checkboxes
+      document.getElementById('time-format-wrapper').classList.toggle('checked', is12HourFormat);
+      document.getElementById('show-date-wrapper').classList.toggle('checked', showDate);
+      document.getElementById('show-progress-wrapper').classList.toggle('checked', showProgress);
+      
+      // Aplicar configuraciones
+      toggleDateFormatVisibility();
+    }
+  }
+
+  // --- FUNCIONES MEJORADAS DEL TEMPORIZADOR ---
+  function setPresetTimer(minutes, seconds) {
+    if (timerRunning) return;
+    timerSetMinutes = minutes;
+    timerSetSeconds = seconds;
+    updateTimerSetterDisplay();
+    addFadeInAnimation(timerSetter);
+  }
+
+  function updateTimerProgress() {
+    if (!timerRunning || timerInitialSeconds === 0) return;
+    // Calcular el progreso basado en el tiempo transcurrido
+    const elapsed = timerInitialSeconds - timerTotalSeconds;
+    const progress = Math.max(0, Math.min(100, (elapsed / timerInitialSeconds) * 100));
+    progressBar.style.width = `${progress}%`;
+  }
+
+  function enhancedStartTimer() {
+    if (timerRunning) return;
+    timerSetMinutes = parseInt(timerMinutesInput.value) || 0;
+    timerSetSeconds = parseInt(timerSecondsInput.value) || 0;
+    timerTotalSeconds = (timerSetMinutes * 60) + timerSetSeconds;
+    if (timerTotalSeconds <= 0) return;
+    
+    timerInitialSeconds = timerTotalSeconds;
+    timerRunning = true;
+    timerSetter.style.display = 'none';
+    timerDisplay.style.display = 'block';
+    
+    // Solo mostrar la barra de progreso si está habilitada
+    if (showProgress) {
+      timerProgress.style.display = 'block';
+      addFadeInAnimation(timerProgress);
+      progressBar.style.width = '0%';
+    } else {
+      timerProgress.style.display = 'none';
+    }
+    
+    startTimerBtn.textContent = 'Pausar';
+    addFadeInAnimation(timerDisplay);
+    
+    // Actualizar inmediatamente y luego cada segundo
+    enhancedUpdateTimer();
+    timerInterval = setInterval(enhancedUpdateTimer, 1000);
+  }
+
+  function enhancedUpdateTimer() {
+    // Actualizar el display del tiempo
+    const minutes = Math.floor(timerTotalSeconds / 60);
+    const seconds = timerTotalSeconds % 60;
+    timerDisplay.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+    
+    // Actualizar la barra de progreso ANTES de decrementar
+    updateTimerProgress();
+    
+    // Decrementar el tiempo
+    timerTotalSeconds--;
+    
+    // Verificar si el tiempo ha terminado
+    if (timerTotalSeconds < 0) {
+      // Asegurar que la barra llegue al 100% al final
+      progressBar.style.width = '100%';
+      timerRunning = false;
+      clearInterval(timerInterval);
+      timerDisplay.textContent = '00:00';
+      addPulseAnimation(timerDisplay);
+      setTimeout(() => {
+        enhancedResetTimer();
+      }, 3000);
+      return;
+    }
+  }
+
+  function enhancedResetTimer() {
+    timerRunning = false;
+    clearInterval(timerInterval);
+    timerSetter.style.display = 'flex';
+    timerDisplay.style.display = 'none';
+    timerProgress.style.display = 'none';
+    startTimerBtn.textContent = 'Iniciar';
+    timerSetMinutes = 5;
+    timerSetSeconds = 0;
+    progressBar.style.width = '0%';
+    updateTimerSetterDisplay();
+    addFadeInAnimation(timerSetter);
+  }
+
+  // --- CÓDIGO DE INICIALIZACIÓN ---
+  function initializeUI() {
+    populateFontGridOptimized();
+    setupDateFormatSelector();
+    loadSettings();
+    
+    // Listeners básicos
+    bgColorPicker.addEventListener('input', () => { syncInputs(); saveSettings(); });
+    textColorPicker.addEventListener('input', () => { syncInputs(); saveSettings(); });
+    bgHexInput.addEventListener('input', () => syncHexToPicker(bgHexInput, bgColorPicker));
+    textHexInput.addEventListener('input', () => syncHexToPicker(textHexInput, textColorPicker));
+    
+    // Listeners de formato y fecha (checkboxes personalizados)
+    document.getElementById('time-format-wrapper').addEventListener('click', () => {
+      timeFormatToggle.checked = !timeFormatToggle.checked;
+      document.getElementById('time-format-wrapper').classList.toggle('checked', timeFormatToggle.checked);
+      toggleTimeFormat();
+    });
+    
+    document.getElementById('show-date-wrapper').addEventListener('click', () => {
+      showDateToggle.checked = !showDateToggle.checked;
+      document.getElementById('show-date-wrapper').classList.toggle('checked', showDateToggle.checked);
+      toggleDateDisplay();
+      toggleDateFormatVisibility();
+    });
+    
+    // Listener para la barra de progreso
+    document.getElementById('show-progress-wrapper').addEventListener('click', () => {
+      document.getElementById('show-progress-toggle').checked = !document.getElementById('show-progress-toggle').checked;
+      document.getElementById('show-progress-wrapper').classList.toggle('checked', document.getElementById('show-progress-toggle').checked);
+      toggleProgressBarSetting();
+    });
+    
+    // Listeners de pantalla completa
+    fullscreenToggle.addEventListener('click', toggleFullscreen);
+    document.addEventListener('fullscreenchange', handleFullscreenChange);
+    document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
+    document.addEventListener('msfullscreenchange', handleFullscreenChange);
+    
+    // Listeners de teclado
+    document.addEventListener('keydown', handleKeyPress);
+    
+    // Listeners del panel
+    menuToggle.addEventListener('click', openPanel);
+    closePanelBtn.addEventListener('click', closePanel);
+    settingsOverlay.addEventListener('click', closePanel);
+    resetBtn.addEventListener('click', resetSettings);
+    themeListContainer.addEventListener('click', handleThemeAction);
+    saveThemeBtn.addEventListener('click', saveNewTheme);
+
+    // Listeners de modo
+    modeSwitcher.addEventListener('click', (e) => {
+        if (e.target.classList.contains('mode-btn')) {
+            switchMode(e.target.dataset.mode);
+        }
+    });
+
+    // Listeners del cronómetro
+    startStopwatchBtn.addEventListener('click', () => {
+        if (stopwatchRunning) stopStopwatch();
+        else startStopwatch();
+    });
+    resetStopwatchBtn.addEventListener('click', resetStopwatch);
+
+    // Listeners del temporizador (mejorados)
+    startTimerBtn.addEventListener('click', () => {
+        if (timerRunning) stopTimer();
+        else enhancedStartTimer();
+    });
+    resetTimerBtn.addEventListener('click', enhancedResetTimer);
+    
+    // Listeners de botones preset
+    document.querySelector('.preset-buttons').addEventListener('click', (e) => {
+        if (e.target.classList.contains('preset-btn')) {
+            const minutes = parseInt(e.target.dataset.minutes);
+            const seconds = parseInt(e.target.dataset.seconds);
+            setPresetTimer(minutes, seconds);
+        }
+    });
+    
+    timerSetter.addEventListener('click', (e) => {
+        if (e.target.classList.contains('arrow-btn')) {
+            const { unit, change } = e.target.dataset;
+            changeTime(unit, parseInt(change));
+        }
+    });
+    timerMinutesInput.addEventListener('input', () => {
+        let val = parseInt(timerMinutesInput.value);
+        if (isNaN(val) || val < 0) val = 0;
+        if (val > 99) val = 99;
+        timerSetMinutes = val;
+    });
+    timerMinutesInput.addEventListener('blur', () => {
+        timerMinutesInput.value = String(timerSetMinutes).padStart(2, '0');
+    });
+    timerSecondsInput.addEventListener('input', () => {
+        let val = parseInt(timerSecondsInput.value);
+        if (isNaN(val) || val < 0) val = 0;
+        if (val > 59) val = 59;
+        timerSetSeconds = val;
+    });
+    timerSecondsInput.addEventListener('blur', () => {
+        timerSecondsInput.value = String(timerSetSeconds).padStart(2, '0');
+    });
+
+    loadCurrentSettings();
+    loadThemesFromStorage();
+    updateTimerSetterDisplay();
+    
+    // Iniciar el reloj inmediatamente al cargar la página
+    startClock();
+  }
+
+  initializeUI();
+</script>
+
+</body>
+</html>
+ 
